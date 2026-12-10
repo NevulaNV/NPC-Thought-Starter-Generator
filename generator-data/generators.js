@@ -359,6 +359,14 @@ const generators = [
         "includes-settings":false
     },
     {
+        "name":"Inner Conflict",
+        "prefix":"tension",
+        "category":"psychology",
+        "function":randomTension,
+        "default":false,
+        "includes-settings":false
+    },
+    {
         "name":"Personality",
         "prefix":"personality",
         "category":"psychology",
