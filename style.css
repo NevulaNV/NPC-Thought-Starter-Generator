@@ -654,3 +654,282 @@
     }
 
 }
+
+/*
+ * IMPROVEMENTS UPDATE: presets, world options, history, sharing, mobile.
+ * Mobile-first; desktop overrides are in the min-width: 800px block below.
+ */
+
+/* Bigger tap targets for reroll and lock (icon stays small, hit area is 36px) */
+.small-reroll, .small-lock {
+    width:36px;
+    height:36px;
+    background-size:14px 14px !important;
+    background-position:center !important;
+    -webkit-tap-highlight-color: transparent;
+}
+.small-reroll {
+    margin:-8px 0 -8px -10px;
+}
+.small-lock {
+    vertical-align:middle;
+    margin:-10px 0 -10px -4px;
+}
+.result-container {
+    grid-template-columns: 30px 1fr;
+    align-items:start;
+    line-height:1.4;
+}
+#inspiration button.small-reroll, #inspiration button.small-lock {
+    top:4px;
+    margin:0;
+}
+#inspiration .small-reroll { left:6px; }
+#inspiration .small-lock { right:6px; }
+
+/* Keyboard focus is visible everywhere */
+button:focus-visible, select:focus-visible, textarea:focus-visible, .checkbutton input:focus-visible + label {
+    outline:3px solid #34ba58;
+    outline-offset:2px;
+}
+.checkbutton input {
+    display:inline-block !important;
+    position:absolute;
+    opacity:0;
+    width:1px;
+    height:1px;
+}
+
+/* Presets and world options */
+#presets label {
+    font-weight:bold;
+    display:block;
+    margin-bottom:5px;
+}
+.preset-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+}
+.preset-row select {
+    flex:1 1 220px;
+    min-width:0;
+}
+.preset-row button.secondary {
+    margin:0;
+}
+button.secondary:disabled {
+    opacity:0.4;
+    cursor:default;
+}
+.world-grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0 16px;
+}
+.setting-container select {
+    max-width:100%;
+}
+.toggle-setting .toggle {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+}
+.toggle input {
+    width:20px;
+    height:20px;
+    accent-color:#34ba58;
+}
+
+/* Inner conflict reads as a sentence */
+#tension {
+    font-style:italic;
+}
+
+/* History */
+#history-list {
+    display:grid;
+    gap:8px;
+    margin-bottom:10px;
+}
+.history-item {
+    display:grid;
+    grid-template-columns:44px 1fr 44px;
+    align-items:center;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+.history-item button {
+    background:none;
+    border:none;
+    font:inherit;
+    cursor:pointer;
+    min-height:44px;
+}
+.history-open {
+    text-align:left;
+    padding:8px 4px;
+    display:grid;
+    gap:2px;
+}
+.history-label {
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+.history-star, .history-delete {
+    font-size:22px;
+    color:#999;
+}
+.history-star.starred {
+    color:#e0a800;
+}
+.caption {
+    font-size:12px;
+    color:#777;
+}
+
+/* Exports */
+#markdown, #json {
+    width:100%;
+    height:250px;
+    margin:0;
+    font-size:14px;
+    padding:10px;
+    overflow:auto;
+    border:1px solid #ccc;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+/* Toast */
+#toast {
+    position:fixed;
+    left:50%;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 20px);
+    background:#333;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:8px;
+    font-size:14px;
+    max-width:min(90vw, 480px);
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s, transform 0.2s;
+    z-index:2000;
+}
+#toast.visible {
+    opacity:1;
+    transform:translate(-50%, 0);
+}
+
+.close {
+    cursor:pointer;
+    width:44px;
+    height:44px;
+    line-height:44px;
+    text-align:center;
+    top:0 !important;
+    right:0 !important;
+}
+
+/* Phones */
+@media only screen and (max-width: 799px) {
+    #container {
+        margin:0;
+        padding:16px;
+        border:none;
+        border-radius:0;
+    }
+    #credit #links {
+        grid-template-columns:1fr 1fr;
+    }
+    h1 {
+        font-size:1.4em;
+    }
+    #animal-image { min-height:0; }
+    #tarot-image { min-height:0; }
+    #tarot-image img { max-height:220px; }
+    .explain-item { padding:24px 16px 16px; }
+
+    /* Keep the main actions in reach while scrolling the results */
+    #actions {
+        position:sticky;
+        bottom:0;
+        z-index:50;
+        background:#fff;
+        border-top:1px solid #ddd;
+        margin:0 -16px;
+        padding:8px 16px calc(8px + env(safe-area-inset-bottom));
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:8px;
+    }
+    #actions button {
+        margin:0;
+        padding:12px 8px;
+        width:100%;
+    }
+    #actions #unlock-all.hide {
+        display:none;
+    }
+
+    #header button.secondary, #form button {
+        width:100%;
+        margin:6px 0;
+    }
+    #generate {
+        width:100%;
+    }
+
+    .checkbutton {
+        margin:4px 2px;
+    }
+    .checkbutton label {
+        padding:9px 12px;
+        min-width:0;
+    }
+
+    .lightbox {
+        width:100%;
+        max-height:92dvh;
+        top:auto;
+        bottom:0;
+        left:0;
+        transform:none;
+        border-radius:12px 12px 0 0;
+        padding:10px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    #rtf, #plaintext {
+        height:250px;
+    }
+    #bottomgenerate button {
+        width:100%;
+    }
+}
+
+/* Desktop layout for the new settings blocks */
+@media only screen and (min-width: 800px) {
+    #presets, #world-options {
+        grid-column:1 / span 2;
+    }
+    .world-grid {
+        grid-template-columns:repeat(4, 1fr);
+    }
+    .export-container {
+        grid-template-columns:1fr 1fr;
+    }
+}
+.checkbutton { position:relative; }
+
+.export-container > div { min-width:0; }
+#plaintext, #rtf { overflow-wrap:anywhere; }
+@media only screen and (max-width: 799px) {
+    #actions { grid-template-columns:repeat(3, 1fr); }
+    #actions button { font-size:13px; padding:12px 4px; }
+    .preset-row select { flex-basis:100%; }
+    .preset-row button.secondary { flex:1; padding:10px; }
+}

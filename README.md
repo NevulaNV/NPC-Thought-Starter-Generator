@@ -16,6 +16,27 @@ Click on the Generate button to generate an NPC. If there are individual results
 
 When you're happy with the NPC generated, you can click on Export Text to see results in a format that's easy to copy and paste into the notetaking app of your choice. 
 
+## What's New in This Fork
+
+Built on top of ezfii's original (MIT license). Everything the original does still works the same way by default.
+
+* **Shareable NPCs.** Every roll is seeded. The address bar always holds a link that rebuilds the exact NPC, including rerolls, locks, and settings changes. **Share Link** copies it (or opens the share sheet on phones). Exports include the link too.
+* **History.** Recent NPCs are saved in your browser. Star one to keep it permanently.
+* **Saved settings and presets.** Your generator choices are remembered between visits. Built-in presets: Quick sketch, Shopkeeper, Quest giver, Villain, Combat encounter, and Recurring ally. You can also save your own.
+* **World options:**
+  * **Rules:** D&D 5e 2014 (original) or 2024 (2024 PHB species, backgrounds, and subclasses, plus the 2025 Artificer with Cartographer).
+  * **Genre:** Fantasy or Sci-fi. Sci-fi swaps in species, roles, jobs, weapons, gear, pocket contents, and homeworlds.
+  * **Name style:** the original historical name roots, or invented names built from syllables (flowing, harsh, sibilant, plain).
+  * **Connected traits (off by default):** ability scores favor the class's main stats, and wealth changes how much is in their pockets.
+* **Inner Conflict generator.** One sentence that ties the NPC's Core Value, Temptation, Goal, and Secret together into a plot hook.
+* **Markdown and JSON export**, alongside the formatted and plain text exports.
+* **Mobile.** Bigger reroll/lock tap targets, a sticky action bar, bottom-sheet dialogs, no sideways scrolling.
+* **Fixes:**
+  * One click no longer generates the NPC twice.
+  * Locking a class no longer breaks the class-based weapon.
+  * Locked results are no longer left out of exports.
+  * Leaked global variables are gone.
+
 ## Generators Included
 
 ### Inspiration
@@ -92,10 +113,10 @@ When you're happy with the NPC generated, you can click on Export Text to see re
 
 In the future, I will continue to add features and improve this generator. Currently planned features include:
 
-* Presets for generator settings for different types of characters
-* Improved name bank for first name generator
-* An API
-* The ability to save your settings for your next visit
+* ~~Presets for generator settings for different types of characters~~ (done)
+* ~~Improved name bank for first name generator~~ (partly: invented-name styles added)
+* An API (JSON export and shareable links cover part of this)
+* ~~The ability to save your settings for your next visit~~ (done, no server needed: uses localStorage)
 
 I am a novice programmer, so some of these will take a long time. 
 

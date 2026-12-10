@@ -34,6 +34,7 @@
                 <textarea id="prompt" placeholder=""></textarea>
 
                 <button id="generate" class="primary" onclick="generateCharNew()">Generate</button>
+                <button class="secondary" onclick="openModal('history-lightbox')">History</button>
             </div>
             
             
@@ -54,6 +55,7 @@
 
             <div id="actions">
                 <button class="secondary" onclick="generateCharNew()">Generate Another</button>
+                <button id="share-npc" class="secondary" onclick="shareNPC()">Share Link</button>
                 <button id="export-text" class="secondary" onclick="exportText()">Export Text</button>
                 <button id="unlock-all" class="secondary hide" onclick="unlockAll()">Unlock All</button>
             </div>
@@ -65,6 +67,16 @@
         </div>
 
         <div id="settings">
+            <div id="presets">
+                <label for="preset-select">Preset</label>
+                <div class="preset-row">
+                    <select id="preset-select"></select>
+                    <button id="preset-save" class="secondary">Save Current</button>
+                    <button id="preset-delete" class="secondary" disabled>Delete</button>
+                </div>
+                <p class="caption">Your settings are remembered in this browser between visits.</p>
+            </div>
+            <div id="world-options"></div>
             <div id="settingactionstop" class="setting-actions">
                 <button class="secondary" onclick="batchSelect('checked')">Select All</button>
                 <button class="secondary" onclick="batchSelect('')">Select None</button>
@@ -113,10 +125,35 @@
                 <button id="copy-plaintext" class="secondary">Copy to Clipboard</button>
                 <div id="alert-plaintext" class="copy-alert hide">Copied!</div>
             </div>
+            <div>
+                <h3>Markdown</h3>
+                <p class="caption">For Obsidian, Notion, Discord, Homebrewery, etc.</p>
+                <pre id="markdown"></pre>
+                <button id="copy-markdown" class="secondary">Copy to Clipboard</button>
+                <div id="alert-markdown" class="copy-alert hide">Copied!</div>
+            </div>
+            <div>
+                <h3>JSON</h3>
+                <p class="caption">For tools, bots, and VTT importers.</p>
+                <pre id="json"></pre>
+                <button id="copy-json" class="secondary">Copy to Clipboard</button>
+                <div id="alert-json" class="copy-alert hide">Copied!</div>
+            </div>
         </div>
 
     </div>
     <div id="lightbox-screen" onclick="closeLightboxes();"></div>
+
+    <div id="history-lightbox" class="lightbox">
+        <div class="close" onclick="closeModal('history-lightbox')">×</div>
+        <h2>History</h2>
+        <p>Your recent NPCs, saved in this browser. Star one to keep it permanently.</p>
+        <hr>
+        <div id="history-list"></div>
+        <button class="secondary" onclick="clearHistory()">Clear Unstarred</button>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
     
     
 
@@ -151,6 +188,8 @@
     
     
     
+    <script type="text/javascript" src="scripts/rng.js"></script>
+    <script type="text/javascript" src="scripts/options.js"></script>
     <script type="text/javascript" src="scripts/scripts.js"></script>
     <script type="text/javascript" src="scripts/export.js"></script>
     
@@ -178,6 +217,7 @@
     <script type="text/javascript" src="generator-data/tarot.js"></script>
     <script type="text/javascript" src="generator-data/hometown.js"></script>
     <script type="text/javascript" src="generator-data/professions.js"></script>
+    <script type="text/javascript" src="generator-data/expansions.js"></script>
 
 <script>
     
